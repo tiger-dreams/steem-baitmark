@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sha256": "ee671cf54f56add363c5af0f46cede87eb95944a4c88f0ca2abbba24f1a7b73d",
+      "status": "confirmed",
+      "reviewed_on": "2026-12-09",
+      "reason": "incident-review"
+    },
+    {
+      "sha256": "ff6c16498f4e542cd993e2413677a738bb73a475c9dfe5ede21fe7ff3aeaaab2",
+      "status": "confirmed",
+      "reviewed_on": "2026-12-09",
+      "reason": "incident-review"
+    }
+  ]
+}

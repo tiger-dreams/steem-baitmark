@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [한국어](ko.md) · [简体中文](zh-CN.md) · [Español](es.md) · **Русский** · [日本語](ja.md)
 
-<a href="https://www.npmjs.com/package/steem-baitmark"><picture><source type="image/svg+xml" srcset="../assets/npm-version.svg"><img src="../assets/npm-package.png" alt="Скачать на npm (v0.1.1)" width="112" height="24"></picture></a> · [Сообщить о ложном срабатывании](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+[![Скачать на npm](https://img.shields.io/npm/v/steem-baitmark.svg)](https://www.npmjs.com/package/steem-baitmark) · [Сообщить о ложном срабатывании](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 Если заблокирована безопасная ссылка, создайте issue на GitHub: кратко объясните причину и укажите отпечаток SHA-256, если он есть. Не публикуйте активные подозрительные ссылки, закрытые ключи или персональные данные.
 

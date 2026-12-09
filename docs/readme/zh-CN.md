@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [한국어](ko.md) · **简体中文** · [Español](es.md) · [Русский](ru.md) · [日本語](ja.md)
 
-<a href="https://www.npmjs.com/package/steem-baitmark"><picture><source type="image/svg+xml" srcset="../assets/npm-version.svg"><img src="../assets/npm-package.png" alt="在 npm 下载 (v0.1.1)" width="112" height="24"></picture></a> · [报告误判或误拦截](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+[![在 npm 下载](https://img.shields.io/npm/v/steem-baitmark.svg)](https://www.npmjs.com/package/steem-baitmark) · [报告误判或误拦截](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 如果正常链接被拦截，请提交 GitHub Issue，说明原因，并附上 SHA-256 指纹（如有）。请勿发布可点击的可疑链接、私钥或个人信息。
 

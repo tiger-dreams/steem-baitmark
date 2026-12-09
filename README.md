@@ -47,7 +47,7 @@ Python 3.9+ 표준 라이브러리만 사용합니다. 조사 범위는 최신 �
 
 npm 배포본에는 검토된 SHA-256 지문 파일과 버전·항목 수·체크섬을 담은 매니페스트만 포함합니다. 스캔 도구나 후보 데이터, 실행 코드, 의존성은 넣지 않습니다. 매니페스트 체크섬은 파일 동일성 확인용이며 서명이 아닙니다. iOS와 Android가 원격 데이터를 검증하는 서명 피드는 별도입니다.
 
-- 로컬 확인: \`python3 tools/npm_bundle.py\`, \`python3 -m unittest discover -s tests\`, \`npm pack --dry-run --ignore-scripts\`.
-- 최초 설정: npm 소유자 계정에서 첫 패키지 버전을 발행한 뒤 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)에 GitHub 소유자 \`tiger-dreams\`, 리포 \`steem-baitmark\`, 워크플로 \`publish-npm.yml\`을 지정하고 직접 발행을 허용합니다. npm 장기 토큰은 저장하지 않습니다.
-- 첫 버전을 직접 발행한 커밋에는 발행 트리거와 구분되는 \`npm-baseline-v0.1.0\` 태그를 붙입니다. 다음 자동 버전이 같은 데이터를 재발행하지 않는지 비교하는 기준입니다.
-- 다음 발행: 검토 완료 데이터가 바뀌면 내보내기 파일과 패키지 버전을 갱신하고 \`python3 tools/npm_bundle.py --write\`를 실행합니다. 검토한 커밋을 main에 반영한 뒤 \`npm-v<버전>\` 태그를 푸시하면 발행됩니다. GitHub Actions 화면의 수동 실행은 **검증만** 합니다.
+- 로컬 확인: `python3 tools/npm_bundle.py`, `python3 -m unittest discover -s tests`, `npm pack --dry-run --ignore-scripts`.
+- 최초 설정: npm 소유자 계정에서 첫 패키지 버전을 발행한 뒤 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)에 GitHub 소유자 `tiger-dreams`, 리포 `steem-baitmark`, 워크플로 `publish-npm.yml`을 지정하고 직접 발행을 허용합니다. npm 장기 토큰은 저장하지 않습니다.
+- 첫 버전을 직접 발행한 커밋에는 발행 트리거와 구분되는 `npm-baseline-v0.1.0` 태그를 붙입니다. 다음 자동 버전이 같은 데이터를 재발행하지 않는지 비교하는 기준입니다.
+- 다음 발행: 검토 완료 데이터가 바뀌면 내보내기 파일과 패키지 버전을 갱신하고 `python3 tools/npm_bundle.py --write`를 실행합니다. 검토한 커밋을 main에 반영한 뒤 `npm-v<버전>` 태그를 푸시하면 발행됩니다. GitHub Actions 화면의 수동 실행은 **검증만** 합니다.

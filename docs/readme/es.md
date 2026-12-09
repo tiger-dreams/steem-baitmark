@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [한국어](ko.md) · [简体中文](zh-CN.md) · **Español** · [Русский](ru.md) · [日本語](ja.md)
 
-[Descargar en npm](https://www.npmjs.com/package/steem-baitmark) · [Notificar un falso positivo](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+[![Descargar en npm](https://img.shields.io/npm/v/steem-baitmark?style=flat-square&logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/steem-baitmark) · [Notificar un falso positivo](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 Si se bloqueó un enlace legítimo, abre una incidencia en GitHub. Describe el motivo e incluye la huella SHA-256 si la tienes. No publiques enlaces sospechosos activos, claves privadas ni datos personales.
 

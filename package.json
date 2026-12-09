@@ -1,6 +1,6 @@
 {
   "name": "steem-baitmark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reviewed exact-URL crypto phishing fingerprints from public Steem comments",
   "repository": {
     "type": "git",

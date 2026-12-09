@@ -22,6 +22,34 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(candidates("[https://steemit.com](https://sample.test/)", set())), 1)
         self.assertFalse(candidates("`[Claim reward](https://sample.test/check)`", set()))
 
+    def test_crypto_candidates_do_not_require_steem_or_a_known_coin(self):
+        for label, signal in [
+            ("Connect your wallet", "wallet-or-secret-prompt"),
+            ("Enter your recovery phrase", "wallet-or-secret-prompt"),
+            ("Sign to confirm wallet ownership", "wallet-or-secret-prompt"),
+            ("ETH giveaway", "crypto-offer"),
+            ("SOL airdrop", "crypto-offer"),
+            ("Claim 8 XYZ", "crypto-offer"),
+            ("Send BTC to receive double", "crypto-offer"),
+            ("지갑 연결", "wallet-or-secret-prompt"),
+            ("복구 문구 입력", "wallet-or-secret-prompt"),
+            ("솔라나 토큰 에어드롭", "crypto-offer"),
+        ]:
+            with self.subTest(label=label):
+                hit = candidates(f"[{label}](https://sample.test/)", set())
+                self.assertTrue(hit)
+                self.assertIn(signal, hit[0][1])
+
+    def test_generic_action_uses_nearby_crypto_context_only(self):
+        with_context = "SOL airdrop. [Click here](https://sample.test/)"
+        self.assertIn("crypto-offer", candidates(with_context, set())[0][1])
+        separate = "SOL airdrop.\n\n[Click here](https://sample.test/)"
+        self.assertFalse(candidates(separate, set()))
+        for label in ("BTC price chart", "Ethereum reference", "How to connect a wallet",
+                      "Never share your seed phrase", "Claim 10 points"):
+            with self.subTest(label=label):
+                self.assertFalse(candidates(f"[{label}](https://sample.test/)", set()))
+
     def test_export_never_ships_suspected_or_removed_rows(self):
         rows = [dict(sha256=c*64, status=status, reviewed_on="2026-12-09", reason="incident-review")
                 for c,status in [("a","suspected"),("b","confirmed"),("c","removed")]]

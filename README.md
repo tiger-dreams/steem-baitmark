@@ -1,6 +1,6 @@
-# Steem Comment Phishing List
+# Baitmark
 
-스팀잇에서 공개적으로 보이는 댓글을 표본 조사하고, 검토를 마친 피싱 링크를 정확한 URL 단위로 버전 관리하는 독립 프로젝트입니다. Steem, Steemit 또는 PhishDestroy의 공식 목록이 아닙니다.
+Baitmark는 스팀잇의 공개 댓글에서 암호화폐 피싱을 찾고, 검토를 마친 링크를 정확한 URL 단위로 버전 관리하는 독립 프로젝트입니다. Steem은 조사 출처이며, 탐지 대상을 STEEM이나 Steemit 사칭으로 한정하지 않습니다. Steem, Steemit 또는 PhishDestroy의 공식 목록이 아닙니다.
 
 ## 데이터
 
@@ -19,7 +19,7 @@ HTTP(S) URL의 스킴·ASCII 호스트를 소문자로 바꾸고, 호스트 끝�
 ## 앱 릴리즈마다 갱신
 
 1. 최신 공개 글의 댓글을 표본 조사합니다. [Steem 공식 읽기 API](https://developers.steem.io/apidefinitions/condenser-api)만 사용합니다. 게시글 본문은 분석하지 않으며, 댓글 안의 링크는 열거나 리디렉션을 따라가지 않습니다. GitHub나 앱이 상시로 글·댓글을 감시하지 않습니다.
-2. 후보는 로컬 보고서에서 확인합니다. 주소 불일치, 보상·계정 확인 문구만으로 차단을 확정하지 않습니다. 이미 신고되어 검토된 동일 URL이나 신뢰할 수 있는 근거로 확인한 URL만 차단 목록에 넣습니다. 게시자 계정이나 평판은 차단 기준이 아닙니다. 정당한 링크이거나 오탐이면 `removed`로 표시하고 목록에서 즉시 제외합니다.
+2. 후보는 로컬 보고서에서 확인합니다. 주소 불일치, 가짜 에어드롭·무료 코인·송금 배수 보상, 지갑 연결·서명·복구 문구 입력 유도 등은 검토 후보를 고르는 신호입니다. 코인 이름이 나오거나 이런 표현이 보인다는 이유만으로 차단하지 않습니다. 이미 신고되어 검토된 동일 URL이나 신뢰할 수 있는 근거로 확인한 URL만 차단 목록에 넣습니다. 게시자 계정이나 평판은 차단 기준이 아닙니다. 정당한 링크이거나 오탐이면 `removed`로 표시하고 목록에서 즉시 제외합니다.
 3. 목록을 생성하고 테스트합니다. 변경과 조사 범위를 기록하고 새 태그를 붙입니다. 앱에는 고정된 태그의 지문 파일과 SHA-256을 검토한 뒤 복사합니다. 검토되지 않은 후보가 자동으로 앱에 들어가지 않습니다.
 
 ```sh
@@ -41,4 +41,4 @@ Python 3.9+ 표준 라이브러리만 사용합니다. 조사 범위는 최신 �
 
 ---
 
-Independent, versioned **exact-URL fingerprints** for phishing links observed in Steem comments. The first snapshot has two reviewed entries. The sampler reads public Steem RPC directly, never opens comment link destinations, and writes candidate results outside the repo for manual review. It is not a comprehensive safety verdict. For a correction, file an issue with the digest and a short explanation, without posting live links or private data.
+**Baitmark** publishes independently reviewed, versioned **exact-URL fingerprints** for crypto phishing links observed in Steem comments. Steem is the source, not a limit on which coins or wallets can be targeted. The first snapshot has two reviewed entries. The sampler reads public Steem RPC directly, never opens comment link destinations, and writes candidate results outside the repo for manual review. It is not a comprehensive safety verdict. For a correction, file an issue with the digest and a short explanation, without posting live links or private data.

@@ -26,6 +26,43 @@ LURE = re.compile(
     re.I,
 )
 
+
+WALLET_PROMPT = re.compile(
+    r'\b(?:connect|reconnect|sync|verify|validate|unlock|restore|recover)\b.{0,28}\bwallet\b|'
+    r'\b(?:enter|submit|provide|share|reveal|confirm)\b.{0,32}\b(?:seed phrase|recovery phrase|private key)\b|'
+    r'\bsign\b.{0,46}\b(?:wallet|transaction|message|approval)\b|'
+    r'지갑.{0,16}(?:연결|연동|인증|확인|복구|서명)|(?:복구\s*문구|시드\s*문구|개인\s*키).{0,14}(?:입력|제출|공유)',
+    re.I,
+)
+CRYPTO_OFFER = re.compile(
+    r'\b(?:air\s*drop|token giveaway|crypto giveaway)\b|'
+    r'\b(?:bitcoin|ethereum|solana|bnb|xrp|ada|btc|eth|sol|usdt|usdc|crypto)\b.{0,28}\b(?:giveaway|bonus|reward|presale)\b|'
+    r'\b(?:claim|redeem|collect|receive|get)\s+(?:up\s+to\s+)?\d+(?:[.,]\d+)?\s+\$?(?-i:[A-Z][A-Z0-9]{1,9})\b|'
+    r'\b(?:send|deposit|transfer)\b.{0,45}\b(?:receive|get|earn|return)\b.{0,24}\b(?:double|triple|[\d.]+x)\b|'
+    r'에어\s*드[랍롭]|(?:코인|토큰|암호화폐).{0,16}(?:무료\s*지급|증정|보너스)|'
+    r'(?:송금|입금|보내면).{0,30}(?:두\s*배|[2-9]\s*배)',
+    re.I,
+)
+CALL_TO_ACTION = re.compile(
+    r'(?:click here|here|open|claim now|get started|continue|지금 받기|여기(?:\s*클릭)?|바로가기)[.!…]?',
+    re.I,
+)
+EDUCATIONAL_LABEL = re.compile(
+    r"^(?:how to\b|guide to\b|docs\b|documentation\b|never\b|do not\b|don't\b|가이드\b|주의\b)", re.I
+)
+
+def crypto_signals(label, prior_text):
+    if EDUCATIONAL_LABEL.match(label):
+        return set()
+    # Only short action captions inherit context, and only from the same line.
+    text = prior_text + " " + label if CALL_TO_ACTION.fullmatch(label) else label
+    signals = set()
+    if WALLET_PROMPT.search(text):
+        signals.add("wallet-or-secret-prompt")
+    if CRYPTO_OFFER.search(text):
+        signals.add("crypto-offer")
+    return signals
+
 def canonical(raw):
     """Keep the encoded path/query; omit fragments and reject ambiguous URLs."""
     if not raw or re.search(r"[\\\s\x00-\x1f\x7f]", raw):
@@ -49,23 +86,28 @@ def canonical(raw):
 def candidates(body, confirmed):
     """Return digest and signals, never actual destinations or raw text."""
     body = CODE.sub("", body[:100_000])
-    links = [(m[1], m[2]) for m in MARKDOWN.finditer(body)]
-    links += [(re.sub(r"<[^>]+>", "", m[3]), m[2]) for m in ANCHOR.finditer(body)]
+    links = [(m[1], m[2], m.start()) for m in MARKDOWN.finditer(body)]
+    links += [(re.sub(r"<[^>]+>", "", m[3]), m[2], m.start()) for m in ANCHOR.finditer(body)]
     found = {}
-    for label, raw in links[:250]:
+    for label, raw, offset in links[:250]:
         key = canonical(html.unescape(raw))
         if not key:
             continue
         digest = hashlib.sha256(key.encode()).hexdigest()
         host = urlsplit(key).hostname
-        display = canonical(html.unescape(label).strip())
+        label = html.unescape(label).strip()
+        display = canonical(label)
         signals = set()
         if digest in confirmed:
             signals.add("already-reviewed")
         if display and urlsplit(display).hostname != host:
             signals.add("different-displayed-host")
-        if host not in CANONICAL_HOSTS and LURE.search(html.unescape(label)):
-            signals.add("reward-or-account-prompt")
+        if host not in CANONICAL_HOSTS:
+            if LURE.search(label) and not EDUCATIONAL_LABEL.match(label):
+                signals.add("reward-or-account-prompt")
+            start = max(offset - 180, body.rfind("\n", 0, offset) + 1, 0)
+            prior = body[start:offset]
+            signals.update(crypto_signals(label, html.unescape(prior)))
         if signals:
             found.setdefault(digest, set()).update(signals)
     return sorted(found.items())
@@ -78,7 +120,7 @@ def rpc(method, params):
     if method not in ALLOWED:
         raise ValueError("RPC operation not allowed")
     request = Request(RPC, data=json.dumps({"jsonrpc":"2.0","id":1,"method":method,"params":params}).encode(),
-                      headers={"Content-Type":"application/json","User-Agent":"steem-phishing-list/0.1"})
+                      headers={"Content-Type":"application/json","User-Agent":"steem-baitmark/0.2"})
     with build_opener(NoRedirect()).open(request, timeout=10) as response:
         raw=response.read(4_000_001)
     if len(raw)>4_000_000:

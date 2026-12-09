@@ -2,7 +2,7 @@
 
 **English** · [한국어](docs/readme/ko.md) · [简体中文](docs/readme/zh-CN.md) · [Español](docs/readme/es.md) · [Русский](docs/readme/ru.md) · [日本語](docs/readme/ja.md)
 
-[![Download on npm](https://img.shields.io/npm/v/steem-baitmark?style=flat-square&logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/steem-baitmark) · [Report a false positive](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+<a href="https://www.npmjs.com/package/steem-baitmark"><img src="docs/assets/npm-package.png" alt="Download on npm" width="123" height="24"></a> · [Download on npm](https://www.npmjs.com/package/steem-baitmark) · [Report a false positive](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 Was a legitimate link blocked? Open a GitHub issue with its SHA-256 fingerprint, if available, and a brief explanation. Please don't post clickable suspect links, private keys, or personal data.
 

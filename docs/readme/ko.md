@@ -2,7 +2,7 @@
 
 [English](../../README.md) · **한국어** · [简体中文](zh-CN.md) · [Español](es.md) · [Русский](ru.md) · [日本語](ja.md)
 
-[![npm에서 다운로드](https://img.shields.io/npm/v/steem-baitmark?style=flat-square&logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/steem-baitmark) · [오탐·오차단 신고](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+<a href="https://www.npmjs.com/package/steem-baitmark"><img src="../assets/npm-package.png" alt="npm에서 다운로드" width="123" height="24"></a> · [npm에서 다운로드](https://www.npmjs.com/package/steem-baitmark) · [오탐·오차단 신고](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 정상 링크가 차단됐다면 GitHub 이슈에 이유와 SHA-256 지문(알고 있다면)을 남겨주세요. 클릭 가능한 의심 링크, 개인 키, 개인정보는 올리지 마세요.
 

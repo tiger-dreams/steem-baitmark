@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [한국어](ko.md) · [简体中文](zh-CN.md) · [Español](es.md) · [Русский](ru.md) · **日本語**
 
-[![npm からダウンロード](https://img.shields.io/npm/v/steem-baitmark?style=flat-square&logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/steem-baitmark) · [誤検知・誤ブロックを報告](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+<a href="https://www.npmjs.com/package/steem-baitmark"><img src="../assets/npm-package.png" alt="npm からダウンロード" width="123" height="24"></a> · [npm からダウンロード](https://www.npmjs.com/package/steem-baitmark) · [誤検知・誤ブロックを報告](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 正常なリンクがブロックされた場合は、GitHub の Issue に理由と、分かる場合は SHA-256 フィンガープリントを記載してください。クリックできる不審なリンク、秘密鍵、個人情報は投稿しないでください。
 

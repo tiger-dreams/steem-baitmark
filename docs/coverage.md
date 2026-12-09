@@ -1,5 +1,11 @@
 # Coverage and change history
 
+## Scanner v0.3.0 · 2026-12-09
+
+- Added bare HTTP(S) destinations, lookalike or shortened destination signals, security warnings paired with password-change prompts, and a bounded balance/brand-footer check. Ignore code blocks, quoted lines, and image URLs when collecting visible links. Shorteners and shared hosting are signals, not domain block rules.
+- Both previously reviewed comment URLs were detected from the public Steem source without preloading their fingerprints: security/password plus brand lookalike for one, and reward/shortener plus a balance and brand footer for the other. No link destination was opened.
+- Latest sample at 12:46 UTC: 148 deduplicated root posts, 55 threads with replies, 102 first-level replies, no feed or thread failures. Five candidate fingerprints: two previously reviewed and three name-similarity candidates without enough evidence to confirm. No change to the two approved npm fingerprints.
+
 ## v0.2.0 · 2026-12-09
 
 - The project is now Baitmark, at `tiger-dreams/steem-baitmark`. Steem remains the source of comments; the scanner now explicitly looks for crypto offers, wallet and recovery-phrase prompts, transaction/signature prompts, and suspicious links across assets, not just STEEM. These are candidate signals, not automatic blocks.

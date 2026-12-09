@@ -50,6 +50,55 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertFalse(candidates(f"[{label}](https://sample.test/)", set()))
 
+    def test_wallet_brand_label_inherits_previous_security_prompt(self):
+        text = ("Important security alert: your account may be compromised. "
+                "Change your password now.\n[Steem Wallet](https://wallet.example.test/update)")
+        result = candidates(text, set())
+        self.assertEqual(len(result), 1)
+        self.assertIn("security-password-prompt", result[0][1])
+        actual_order = ("Important security alert. An account may be compromised. "
+                        "[Steem Wallet](https://wallet.example.test/update). "
+                        "Please change your password now.")
+        self.assertIn("security-password-prompt", candidates(actual_order, set())[0][1])
+        self.assertFalse(candidates("Security alert: change your password. [Wallet](https://steemit.com/)", set()))
+        self.assertFalse(candidates("Security alert: change your password.\n\n[Guide](https://docs.example.test/)", set()))
+        self.assertFalse(candidates("> Security alert: change your password.\n[Guide](https://docs.example.test/)", set()))
+        self.assertFalse(candidates("[Primer](https://docs.example.test/) on why you should not reset a password from links", set()))
+
+    def test_bare_links_and_wrappers_are_collected_once(self):
+        key = "https://sample.test/a%60?q=x"
+        expected = hashlib.sha256(key.encode()).hexdigest()
+        result = candidates("Claim a reward. (" + key + ").", set())
+        self.assertEqual(result, [(expected, {"reward-or-account-prompt"})])
+        mixed = "[Claim reward](" + key + ") and <" + key + ">."
+        self.assertEqual([digest for digest, _ in candidates(mixed, set())], [expected])
+        for body in (f"Claim reward. ![Claim reward]({key})",
+                     f'Claim reward. <img src="{key}">',
+                     f'Claim reward. <script>url="{key}"</script>',
+                     f"Claim reward. " + chr(96) + key + chr(96)):
+            self.assertFalse(candidates(body, set()))
+
+    def test_shorteners_and_lookalikes_are_candidate_signals_not_blocklist_entries(self):
+        self.assertEqual(candidates("[Reference](https://bit.ly/exampleOnly)", set())[0][1], {"shortened-link"})
+        self.assertFalse(candidates("[About Bitly](https://bit.ly/)", set()))
+        self.assertFalse(candidates("[My portfolio](https://drawing.pages.dev/)", set()))
+        self.assertFalse(candidates("[Community](https://notes.example.xyz/)", set()))
+        for host in ("steemit-wallet.test", "sreemit.pages.dev"):
+            with self.subTest(host=host):
+                hit = candidates(f"[Wallet](https://{host}/)", set())
+                self.assertIn("steemit-lookalike", hit[0][1])
+        self.assertIn("shared-or-generic-host",
+                      candidates("[Wallet](https://sreemit.pages.dev/)", set())[0][1])
+
+    def test_claim_and_official_footer_are_context_signals(self):
+        key = "https://cutt.ly/exampleOnly"
+        s = ("Balance: 0.000 STEEM.\n\nClaim your reward below.\n"
+             f"[Steem activity]({key})\n\n©Steemit™ 2026")
+        hit = candidates(s, set())[0][1]
+        self.assertTrue({"reward-or-account-prompt","balance-and-brand-claim","shortened-link"} <= hit)
+        self.assertFalse(candidates(f"Balance: 0.000 STEEM. [Chart](https://charts.example.test/)", set()))
+        self.assertFalse(candidates("©Steemit™ 2026 [Steemit](https://steemit.com/)", set()))
+
     def test_export_never_ships_suspected_or_removed_rows(self):
         rows = [dict(sha256=c*64, status=status, reviewed_on="2026-12-09", reason="incident-review")
                 for c,status in [("a","suspected"),("b","confirmed"),("c","removed")]]

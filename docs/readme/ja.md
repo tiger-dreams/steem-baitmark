@@ -2,6 +2,10 @@
 
 [English](../../README.md) · [한국어](ko.md) · [简体中文](zh-CN.md) · [Español](es.md) · [Русский](ru.md) · **日本語**
 
+[npm からダウンロード](https://www.npmjs.com/package/steem-baitmark) · [誤検知・誤ブロックを報告](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+
+正常なリンクがブロックされた場合は、GitHub の Issue に理由と、分かる場合は SHA-256 フィンガープリントを記載してください。クリックできる不審なリンク、秘密鍵、個人情報は投稿しないでください。
+
 Baitmark は、Steem の公開コメントで見つかった暗号資産フィッシングのリンクを審査し、**URL 単位の SHA-256 フィンガープリント**をバージョン管理するプロジェクトです。Steem は調査元であり、標的となる通貨やウォレット、サービスは限定しません。Steem、Steemit、[PhishDestroy](https://github.com/phishdestroy/destroylist) の公式リストではありません。
 
 ## データの利用
@@ -53,4 +57,4 @@ npm pack --dry-run --ignore-scripts
 
 審査済みデータに変更がある場合のみ公開します。マニフェストを生成する前にパッケージのバージョンを上げ、審査済みのコミットをマージして `npm-v<バージョン>` タグをプッシュします。[公開ワークフロー](../../.github/workflows/publish-npm.yml)の手動実行は検証のみです。[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) を利用するため、長期の npm トークンを保存する必要はありません。npm 0.1.1 は自動公開を検証するための一度限りのリリースで、0.1.0 と同じ審査済みの 2 件が含まれています。
 
-修正や除外をご希望の場合は、[Issues](https://github.com/tiger-dreams/steem-baitmark/issues) にフィンガープリントと理由を記載してください。有効な不審リンク、コメント原文、個人情報、鍵、トークンは掲載しないでください。パッケージは現在 `UNLICENSED` と表記されています。一般に閲覧できることは、オープンソースライセンスの付与を意味しません。
+Baitmark 独自のスキャナー、文書、審査済みフィンガープリント一覧には [MIT ライセンス](../../LICENSE)を適用します。npm のライセンス表記は次回のデータリリースで更新されます。

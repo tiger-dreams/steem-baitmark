@@ -2,6 +2,10 @@
 
 [English](../../README.md) · [한국어](ko.md) · **简体中文** · [Español](es.md) · [Русский](ru.md) · [日本語](ja.md)
 
+[在 npm 下载](https://www.npmjs.com/package/steem-baitmark) · [报告误判或误拦截](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+
+如果正常链接被拦截，请提交 GitHub Issue，说明原因，并附上 SHA-256 指纹（如有）。请勿发布可点击的可疑链接、私钥或个人信息。
+
 Baitmark 收集在 Steem 公开评论中发现的加密货币钓鱼链接，对其进行审核，并按版本维护**精确到单个 URL 的 SHA-256 指纹列表**。Steem 是数据来源；钓鱼目标可以是任何币种、钱包或服务。本项目不是 Steem、Steemit 或 [PhishDestroy](https://github.com/phishdestroy/destroylist) 的官方名单。
 
 ## 使用数据
@@ -53,4 +57,4 @@ npm pack --dry-run --ignore-scripts
 
 仅在已审核数据发生变化时发布。生成清单前更新版本号，合并已审核的提交后再推送 `npm-v<版本>` 标签。手动运行[发布工作流](../../.github/workflows/publish-npm.yml)只会执行验证。项目使用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)，不存储长期 npm 令牌。npm 0.1.1 仅用于验证自动发布，与 0.1.0 包含相同的两条已审核记录。
 
-如需更正或移除，请通过 [Issues](https://github.com/tiger-dreams/steem-baitmark/issues)提交指纹和简要理由。不要发布可点击的可疑链接、评论原文、个人信息、密钥或令牌。软件包目前标记为 `UNLICENSED`；公开可见不等同于授予开源许可。
+Baitmark 自行维护的扫描器、文档和已审核指纹列表采用 [MIT 许可证](../../LICENSE)。npm 上的许可信息将在下一次数据发布时更新。

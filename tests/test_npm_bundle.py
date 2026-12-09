@@ -22,12 +22,14 @@ class PackTests(unittest.TestCase):
             package = json.loads(result.stdout)[0]
             with tarfile.open(Path(out)/package["filename"]) as archive:
                 self.assertEqual(set(archive.getnames()),
-                                 {"package/package.json", "package/README.md",
+                                 {"package/package.json", "package/README.md", "package/LICENSE",
                                   "package/"+DATA, "package/"+MANIFEST})
                 p = json.load(archive.extractfile("package/package.json"))
                 data = archive.extractfile("package/"+DATA).read()
                 m = json.load(archive.extractfile("package/"+MANIFEST))
                 self.assertEqual(p["name"], "steem-baitmark")
+                self.assertEqual(p["license"], "MIT")
+                self.assertEqual(archive.extractfile("package/LICENSE").read(), (ROOT/"LICENSE").read_bytes())
                 self.assertFalse(any(p.get(k) for k in
                                      ["dependencies", "optionalDependencies", "peerDependencies", "scripts", "bin"]))
                 self.assertEqual(data, (ROOT/DATA).read_bytes())

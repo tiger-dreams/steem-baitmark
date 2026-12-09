@@ -2,6 +2,10 @@
 
 **English** · [한국어](docs/readme/ko.md) · [简体中文](docs/readme/zh-CN.md) · [Español](docs/readme/es.md) · [Русский](docs/readme/ru.md) · [日本語](docs/readme/ja.md)
 
+[Download on npm](https://www.npmjs.com/package/steem-baitmark) · [Report a false positive](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+
+Was a legitimate link blocked? Open a GitHub issue with its SHA-256 fingerprint, if available, and a brief explanation. Please don't post clickable suspect links, private keys, or personal data.
+
 Baitmark maintains a versioned list of **reviewed, exact-URL SHA-256 fingerprints** for crypto phishing observed in public Steem comments. Steem is the source, not a restriction on the coins, wallets, or services targeted. This is not an official list from Steem, Steemit, or [PhishDestroy](https://github.com/phishdestroy/destroylist).
 
 ## Use the data
@@ -53,4 +57,4 @@ npm pack --dry-run --ignore-scripts
 
 Publish only when reviewed data changes: bump the package version before generating the manifest, merge the reviewed commit, then push its `npm-v<version>` tag. Manual execution of [the publishing workflow](.github/workflows/publish-npm.yml) only validates. The workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tiger-dreams/steem-baitmark` and `publish-npm.yml`, without a long-lived npm token. npm 0.1.1 was the one-time trusted publishing verification and has the same two reviewed entries as 0.1.0.
 
-For a correction or removal, open an [issue](https://github.com/tiger-dreams/steem-baitmark/issues) with the fingerprint and a brief reason. Do not include live suspicious links, original comment text, personal information, keys, or tokens. The public package is currently marked `UNLICENSED`; public access does not grant an open-source license.
+Baitmark's own scanner, documentation, and reviewed fingerprints are released under the [MIT License](LICENSE). The new license metadata will appear on npm with the next data release.

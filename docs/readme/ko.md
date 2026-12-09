@@ -2,6 +2,10 @@
 
 [English](../../README.md) · **한국어** · [简体中文](zh-CN.md) · [Español](es.md) · [Русский](ru.md) · [日本語](ja.md)
 
+[npm에서 다운로드](https://www.npmjs.com/package/steem-baitmark) · [오탐·오차단 신고](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+
+정상 링크가 차단됐다면 GitHub 이슈에 이유와 SHA-256 지문(알고 있다면)을 남겨주세요. 클릭 가능한 의심 링크, 개인 키, 개인정보는 올리지 마세요.
+
 Baitmark는 Steem 공개 댓글에서 발견된 암호화폐 피싱 URL을 검토하고, **정확한 URL 단위의 SHA-256 지문**을 버전별로 관리합니다. Steem은 조사 출처이며, 탐지 대상을 STEEM이나 Steemit 사칭으로 한정하지 않습니다. Steem, Steemit 또는 [PhishDestroy](https://github.com/phishdestroy/destroylist)의 공식 목록이 아닙니다.
 
 ## 데이터 사용
@@ -53,4 +57,4 @@ npm pack --dry-run --ignore-scripts
 
 검토 완료 데이터가 바뀌었을 때만 발행합니다. 매니페스트 생성 전에 패키지 버전을 올리고, 검토한 커밋을 병합한 뒤 `npm-v<버전>` 태그를 푸시하세요. [발행 워크플로](../../.github/workflows/publish-npm.yml)를 수동으로 실행하면 검증만 합니다. 장기 npm 토큰 없이 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)을 사용합니다. npm 0.1.1은 연결 확인을 위한 한 번의 예외였으며 0.1.0과 동일한 지문 두 건을 담았습니다.
 
-수정·제외 요청은 [Issues](https://github.com/tiger-dreams/steem-baitmark/issues)에 지문과 이유만 남겨 주세요. 클릭 가능한 의심 링크, 댓글 원문, 개인 정보, 키·토큰은 올리지 마세요. 공개 패키지의 라이선스 표기는 현재 `UNLICENSED`이며, 공개 상태만으로 오픈소스 라이선스가 부여되지는 않습니다.
+Baitmark 자체 스캐너·문서·검토한 지문 목록에는 [MIT 라이선스](../../LICENSE)를 적용합니다. npm의 라이선스 표시는 다음 데이터 배포에 반영됩니다.

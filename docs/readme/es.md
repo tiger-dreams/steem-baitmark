@@ -2,6 +2,10 @@
 
 [English](../../README.md) · [한국어](ko.md) · [简体中文](zh-CN.md) · **Español** · [Русский](ru.md) · [日本語](ja.md)
 
+[Descargar en npm](https://www.npmjs.com/package/steem-baitmark) · [Notificar un falso positivo](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+
+Si se bloqueó un enlace legítimo, abre una incidencia en GitHub. Describe el motivo e incluye la huella SHA-256 si la tienes. No publiques enlaces sospechosos activos, claves privadas ni datos personales.
+
 Baitmark mantiene una lista versionada de **huellas SHA-256 de URL exactas**, revisadas, para enlaces de phishing de criptomonedas detectados en comentarios públicos de Steem. Steem es la fuente; el engaño puede dirigirse a cualquier moneda, cartera o servicio. Esta no es una lista oficial de Steem, Steemit ni [PhishDestroy](https://github.com/phishdestroy/destroylist).
 
 ## Uso de los datos
@@ -53,4 +57,4 @@ npm pack --dry-run --ignore-scripts
 
 Publica solo si cambian los datos revisados. Sube la versión del paquete antes de generar el manifiesto, incorpora el commit revisado y envía su etiqueta `npm-v<versión>`. La ejecución manual del [flujo de publicación](../../.github/workflows/publish-npm.yml) solo valida. Se usa [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) sin guardar un token permanente. La versión 0.1.1 de npm sirvió para verificar la publicación automática y contiene las mismas dos entradas revisadas que la 0.1.0.
 
-Para solicitar una corrección o retirada, abre una [incidencia](https://github.com/tiger-dreams/steem-baitmark/issues) e indica la huella y el motivo. No publiques enlaces sospechosos activos, comentarios originales, datos personales, claves ni tokens. El paquete figura actualmente como `UNLICENSED`: el acceso público no concede una licencia de código abierto.
+El escáner, la documentación y las huellas revisadas de Baitmark se publican bajo la [licencia MIT](../../LICENSE). Los metadatos de licencia de npm se actualizarán con la próxima publicación de datos.

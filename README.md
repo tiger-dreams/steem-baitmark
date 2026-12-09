@@ -2,7 +2,7 @@
 
 **English** · [한국어](docs/readme/ko.md) · [简体中文](docs/readme/zh-CN.md) · [Español](docs/readme/es.md) · [Русский](docs/readme/ru.md) · [日本語](docs/readme/ja.md)
 
-<a href="https://www.npmjs.com/package/steem-baitmark"><img src="docs/assets/npm-package.png" alt="Download on npm" width="123" height="24"></a> · [Download on npm](https://www.npmjs.com/package/steem-baitmark) · [Report a false positive](https://github.com/tiger-dreams/steem-baitmark/issues/new)
+<a href="https://www.npmjs.com/package/steem-baitmark"><picture><source type="image/svg+xml" srcset="docs/assets/npm-version.svg"><img src="docs/assets/npm-package.png" alt="Download on npm (v0.1.1)" width="112" height="24"></picture></a> · [Report a false positive](https://github.com/tiger-dreams/steem-baitmark/issues/new)
 
 Was a legitimate link blocked? Open a GitHub issue with its SHA-256 fingerprint, if available, and a brief explanation. Please don't post clickable suspect links, private keys, or personal data.
 
@@ -55,6 +55,6 @@ python3 -m unittest discover -s tests
 npm pack --dry-run --ignore-scripts
 ```
 
-Publish only when reviewed data changes: bump the package version before generating the manifest, merge the reviewed commit, then push its `npm-v<version>` tag. Manual execution of [the publishing workflow](.github/workflows/publish-npm.yml) only validates. The workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tiger-dreams/steem-baitmark` and `publish-npm.yml`, without a long-lived npm token. npm 0.1.1 was the one-time trusted publishing verification and has the same two reviewed entries as 0.1.0.
+Publish only when reviewed data changes: bump the package version before generating the manifest, merge the reviewed commit, then push its `npm-v<version>` tag. Manual execution of [the publishing workflow](.github/workflows/publish-npm.yml) only validates. The workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tiger-dreams/steem-baitmark` and `publish-npm.yml`, without a long-lived npm token. npm 0.1.1 was the one-time trusted publishing verification and has the same two reviewed entries as 0.1.0. After confirming a new npm release, refresh the version shown in the repository-hosted SVG and PNG badges and the README badge labels.
 
 Baitmark's own scanner, documentation, and reviewed fingerprints are released under the [MIT License](LICENSE). The new license metadata will appear on npm with the next data release.

@@ -1,0 +1,62 @@
+name: Baitmark npm
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'npm-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baitmark-npm
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'tiger-dreams/steem-baitmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: |
+          python3 tools/npm_bundle.py
+          python3 -m unittest discover -s tests
+          npm pack --dry-run --ignore-scripts
+
+  publish:
+    if: github.event_name == 'push' && github.repository == 'tiger-dreams/steem-baitmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Require a tagged reviewed data change
+        shell: bash
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          python3 tools/npm_bundle.py --release-tag "$GITHUB_REF_NAME"
+          previous=$(git for-each-ref --merged HEAD --sort=-creatordate --format='%(refname:short)' 'refs/tags/npm-v*' 'refs/tags/npm-baseline-v*' | awk -v current="$GITHUB_REF_NAME" '$0 != current { print; exit }')
+          if [ -n "$previous" ] && git diff --quiet "$previous" HEAD -- data/comment-reviewed-url-sha256.txt; then
+            echo "::error::The reviewed data has not changed"
+            exit 1
+          fi
+      - run: python3 -m unittest discover -s tests
+      - name: Publish data-only package with npm Trusted Publishing
+        run: npm publish --ignore-scripts --provenance

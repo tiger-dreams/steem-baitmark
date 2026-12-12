@@ -1,5 +1,10 @@
 # Coverage and change history
 
+## 2026-12-12 · Reviewed advance-fee solicitation
+
+- Added two exact URL fingerprints: a reviewed on-chain referral and its specific landing URL. The observable basis was automated-earnings promotion combined with an upfront cryptocurrency transfer request. This is not a claim of credential theft and does not block a host or author.
+- Activation-code and automated crypto-earnings language around an internal Steemit article link can produce a review candidate. The block scanner may check negative votes on the reply and linked article through a fixed Steem RPC, with a per-run limit. Three distinct negative voters on either item raise review priority; votes alone never create a candidate or authorize blocking. Missing votes remain unknown.
+
 ## Scanner v0.3.0 · 2026-12-09
 
 - Added bare HTTP(S) destinations, lookalike or shortened destination signals, security warnings paired with password-change prompts, and a bounded balance/brand-footer check. Ignore code blocks, quoted lines, and image URLs when collecting visible links. Shorteners and shared hosting are signals, not domain block rules.

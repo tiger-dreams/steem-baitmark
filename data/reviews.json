@@ -12,6 +12,18 @@
       "status": "confirmed",
       "reviewed_on": "2026-12-09",
       "reason": "incident-review"
+    },
+    {
+      "sha256": "86f94b7ef6730451e54b804b0a0f7857ec464726e7d67b669913d8a08eabf02f",
+      "status": "confirmed",
+      "reviewed_on": "2026-12-12",
+      "reason": "incident-review"
+    },
+    {
+      "sha256": "806f1f61e749aa04e4e6e35bb23ef3b71e41d0a356ade159e8c47d3649fa5f0d",
+      "status": "confirmed",
+      "reviewed_on": "2026-12-12",
+      "reason": "incident-review"
     }
   ]
 }

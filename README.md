@@ -58,3 +58,13 @@ npm pack --dry-run --ignore-scripts
 Publish only when reviewed data changes: bump the package version before generating the manifest, merge the reviewed commit, then push its `npm-v<version>` tag. Manual execution of [the publishing workflow](.github/workflows/publish-npm.yml) only validates. The workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tiger-dreams/steem-baitmark` and `publish-npm.yml`, without a long-lived npm token. npm 0.1.1 was the one-time trusted publishing verification and has the same two reviewed entries as 0.1.0.
 
 Baitmark's own scanner, documentation, and reviewed fingerprints are released under the [MIT License](LICENSE). The new license metadata will appear on npm with the next data release.
+
+### Deferred reviews (0.2.0)
+
+The signed package manifest optionally includes a separate `pending` array
+with exact URL SHA-256 digests and UTC Unix-second expiries. These are advisory
+only: never merge them into the blocklist. Add an entry to
+`data/pending-reviews.json` only after second-pass review has explicitly
+deferred a verdict. Include `sha256`, `status: "deferred"`, `reviewedAt`
+and `expiresAt`; validity is capped at 30 days. Do not publish raw URLs,
+comment text or unreviewed scanner candidates. An empty list is valid.

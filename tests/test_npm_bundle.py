@@ -13,6 +13,19 @@ MANIFEST = "data/manifest.json"
 
 @unittest.skipUnless(shutil.which("npm"), "npm required for package tests")
 class PackTests(unittest.TestCase):
+    def test_review_deferred_entries_are_separate_from_the_blocklist(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        from npm_bundle import deferred_links
+        key = "a" * 64
+        review = {"sha256":key, "status":"deferred", "reviewedAt":1800000000, "expiresAt":1800003600}
+        self.assertEqual(deferred_links([review], set()), [{"sha256":key,"expiresAt":1800003600}])
+        for invalid, blocked in (([review], {key}), ([review, review], set()),
+                                 ([dict(review, status="candidate")], set()),
+                                 ([dict(review, expiresAt=1803000000)], set())):
+            with self.assertRaises(ValueError):
+                deferred_links(invalid, blocked)
+
     def test_package_only_contains_the_reviewed_data_and_manifest(self):
         with tempfile.TemporaryDirectory() as out:
             result = subprocess.run(

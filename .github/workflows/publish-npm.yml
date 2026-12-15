@@ -47,13 +47,13 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
-      - name: Require a tagged reviewed data change
+      - name: Require a tagged reviewed data or format change
         shell: bash
         run: |
           git merge-base --is-ancestor HEAD origin/main
           python3 tools/npm_bundle.py --release-tag "$GITHUB_REF_NAME"
           previous=$(git for-each-ref --merged HEAD --sort=-creatordate --format='%(refname:short)' 'refs/tags/npm-v*' 'refs/tags/npm-baseline-v*' | awk -v current="$GITHUB_REF_NAME" '$0 != current { print; exit }')
-          if [ -n "$previous" ] && git diff --quiet "$previous" HEAD -- data/comment-reviewed-url-sha256.txt; then
+          if [ -n "$previous" ] && git diff --quiet "$previous" HEAD -- data/comment-reviewed-url-sha256.txt data/pending-reviews.json; then
             if [ "$GITHUB_REF_NAME" = npm-v0.1.1 ] && [ "$previous" = npm-baseline-v0.1.0 ]; then
               echo "One-time first OIDC publish; the verified baseline data is unchanged."
             else

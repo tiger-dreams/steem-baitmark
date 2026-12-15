@@ -12,6 +12,23 @@ DATA = ROOT / "data/comment-reviewed-url-sha256.txt"
 MANIFEST = ROOT / "data/manifest.json"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 
+def deferred_links(rows, blocked):
+    if not isinstance(rows, list) or len(rows) > 24:
+        raise ValueError("expected at most 24 reviewed deferred links")
+    entries = {}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"sha256", "status", "reviewedAt", "expiresAt"}:
+            raise ValueError("unexpected deferred review fields")
+        key, start, end = row["sha256"], row["reviewedAt"], row["expiresAt"]
+        if (not isinstance(key, str) or not re.fullmatch(r"[a-f0-9]{64}", key)
+                or row["status"] != "deferred" or key in blocked or key in entries
+                or type(start) is not int or type(end) is not int
+                or not 0 < start < end < 4_102_444_800 or end - start > 30 * 86400):
+            raise ValueError("invalid or conflicting deferred review")
+        entries[key] = end
+    return [{"sha256": key, "expiresAt": entries[key]} for key in sorted(entries)]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true", help="regenerate the manifest after a reviewed update")
@@ -33,7 +50,15 @@ def main():
         "count": len(reviewed.splitlines()),
         "sha256": hashlib.sha256(reviewed).hexdigest(),
     }
+    try:
+        if (ROOT/"data/pending-reviews.json").exists():
+            rows = json.loads((ROOT/"data/pending-reviews.json").read_text())
+            manifest["pending"] = deferred_links(rows, set(reviewed.decode("ascii").splitlines()))
+    except ValueError as exc:
+        p.error(str(exc))
     output = json.dumps(manifest, indent=2) + "\n"
+    if len(output.encode("ascii")) > 4096:
+        p.error("manifest exceeds mobile size limit")
     if args.write:
         MANIFEST.write_text(output, encoding="ascii")
     elif not MANIFEST.is_file() or MANIFEST.read_text(encoding="ascii") != output:

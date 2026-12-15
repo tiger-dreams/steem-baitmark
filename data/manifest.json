@@ -1,7 +1,8 @@
 {
   "schema": 1,
-  "version": "0.1.2",
+  "version": "0.2.0",
   "file": "comment-reviewed-url-sha256.txt",
   "count": 4,
-  "sha256": "d497c262e54f8a6ec722a576d991ae9478fd2837aed2510b8721e925f8bf5e4f"
+  "sha256": "d497c262e54f8a6ec722a576d991ae9478fd2837aed2510b8721e925f8bf5e4f",
+  "pending": []
 }
